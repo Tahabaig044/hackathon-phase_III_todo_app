@@ -110,7 +110,7 @@ export default function ChatPage() {
           {/* Sidebar Header */}
           <div className="p-4 border-b border-gray-200 dark:border-gray-700 space-y-2">
             <Link
-              href="/dashboard"
+              href={"/dashboard"}
               className="w-full px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg
                        flex items-center gap-2 transition-colors duration-200 text-sm"
             >

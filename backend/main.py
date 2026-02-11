@@ -16,7 +16,7 @@ try:
     from src.tools import task_tools  # Auto-registers MCP tools
     CHATBOT_AVAILABLE = True
 except ImportError as e:
-    print(f"⚠️  Chatbot features not available: {e}")
+    print(f"[WARNING] Chatbot features not available: {e}")
     CHATBOT_AVAILABLE = False
 
 app = FastAPI(title="Hackathon Todo Backend", version="1.0.0" )
@@ -25,8 +25,8 @@ app = FastAPI(title="Hackathon Todo Backend", version="1.0.0" )
 def on_startup():
     SQLModel.metadata.create_all(sync_engine)
     if CHATBOT_AVAILABLE:
-        print("✅ Chatbot API routes loaded")
-        print("✅ MCP tools registered")
+        print("[OK] Chatbot API routes loaded")
+        print("[OK] MCP tools registered")
 
 # Add security middlewares
 add_security_middlewares(app)

@@ -8,7 +8,9 @@ from core.config import settings
 database_url = settings.DATABASE_URL
 
 # Determine if we're using PostgreSQL or SQLite
-is_postgres = database_url.startswith('postgresql://') or database_url.startswith('postgres://')
+is_postgres = (database_url.startswith('postgresql://') or
+               database_url.startswith('postgres://') or
+               database_url.startswith('postgresql+'))
 
 if is_postgres:
     # For PostgreSQL, use async driver
@@ -28,8 +30,10 @@ if is_postgres:
         pool_recycle=300,
     )
 
+    # For sync operations, use psycopg2 driver explicitly
+    sync_url = database_url.replace('+asyncpg', '+psycopg2')
     sync_engine = create_engine(
-        database_url.replace('+asyncpg', ''),  # Remove asyncpg driver for sync operations
+        sync_url,
         echo=False,
         pool_size=5,
         max_overflow=10,
